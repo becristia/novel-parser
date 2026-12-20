@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "novel-parser"
+version = "0.2.0"
+description = "七猫 / 番茄免费小说 Android 离线章节提取工具"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = ["pycryptodome>=3.19"]
+
+[project.scripts]
+qimao-extract = "novel_parser.qimao.cli:main"
+fanqie-extract = "novel_parser.fanqie.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["novel_parser*"]
+
+[tool.setuptools.package-data]
+"novel_parser.fanqie.harness" = ["decrypt.dex", "FanqieDecrypt.java"]
